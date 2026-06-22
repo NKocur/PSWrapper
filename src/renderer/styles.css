@@ -1,0 +1,129 @@
+:root {
+  color-scheme: dark;
+  --bg: #111418;
+  --panel: #171c22;
+  --panel-strong: #202731;
+  --text: #edf2f7;
+  --muted: #9aa7b5;
+  --line: #2e3742;
+  --accent: #3fbf9f;
+  --accent-text: #08241e;
+  --danger: #ff6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.profile-group,
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-button,
+.icon-button {
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-strong);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.profile-button {
+  min-width: 76px;
+  padding: 0 12px;
+}
+
+.profile-button.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+.icon-button {
+  width: 34px;
+  font-weight: 700;
+}
+
+.icon-button:hover,
+.profile-button:hover {
+  border-color: var(--accent);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #131820;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-row strong {
+  color: var(--text);
+  margin-right: 8px;
+}
+
+.command-status {
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.command-status.missing {
+  color: var(--danger);
+}
+
+.terminal-host {
+  min-height: 0;
+  padding: 8px;
+  background: #0b0f14;
+}
+
+.terminal-host .xterm {
+  height: 100%;
+}

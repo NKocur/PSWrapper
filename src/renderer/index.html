@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Command Wrapper</title>
+    <link rel="stylesheet" href="../../node_modules/@xterm/xterm/css/xterm.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="toolbar">
+        <div class="profile-group" role="tablist" aria-label="Terminal profiles">
+          <button class="profile-button active" data-profile="shell" type="button">Shell</button>
+          <button class="profile-button" data-profile="codex" type="button">Codex</button>
+          <button class="profile-button" data-profile="claude" type="button">Claude</button>
+        </div>
+        <div class="toolbar-actions">
+          <button id="newSession" class="icon-button" type="button" title="New session">+</button>
+          <button id="killSession" class="icon-button" type="button" title="Kill session">x</button>
+        </div>
+      </header>
+
+      <section class="status-row">
+        <div>
+          <strong id="sessionTitle">Shell</strong>
+          <span id="sessionDetail">Starting terminal...</span>
+        </div>
+        <div id="commandStatus" class="command-status"></div>
+      </section>
+
+      <section id="terminalHost" class="terminal-host" aria-label="Terminal"></section>
+    </main>
+
+    <script src="../../node_modules/@xterm/xterm/lib/xterm.js"></script>
+    <script src="../../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
